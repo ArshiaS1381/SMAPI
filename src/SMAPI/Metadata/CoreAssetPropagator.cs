@@ -178,7 +178,7 @@ internal class CoreAssetPropagator
                         {
                             changed = true;
 
-                            Texture2D texture = contentManager.LoadLocalized<Texture2D>(name, language, useCache: true);
+                            Texture2D texture = contentManager.LoadLocalized<Texture2D>(name, name.LanguageCode ?? contentManager.Language, useCache: true);
                             texture.CopyFromTexture(newTextures[i].Value);
                         }
                         else
