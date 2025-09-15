@@ -163,7 +163,7 @@ internal class CoreAssetPropagator
             Lazy<Texture2D>[] newTextures = new Lazy<Texture2D>[assetNames.Length];
             newTextures[0] = new Lazy<Texture2D>(() => this.DisposableContentManager.LoadLocalized<Texture2D>(assetName, language, useCache: false));
             if (assetNames.Length > 1)
-                newTextures[1] = new Lazy<Texture2D>(() => this.DisposableContentManager.LoadLocalized<Texture2D>(assetNames[1], language, useCache: false));
+                newTextures[1] = new Lazy<Texture2D>(() => this.DisposableContentManager.LoadLocalized<Texture2D>(assetNames[1], assetNames[1].LanguageCode ?? this.DisposableContentManager.Language, useCache: false));
 
             // apply to content managers
             foreach (IContentManager contentManager in contentManagers)
